@@ -141,15 +141,15 @@ export function Intro() {
     setPhase("done");
     document.body.style.overflow = "";
     window.dispatchEvent(new Event("cursor-reset"));
-    timers.current.push(window.setTimeout(() => setHidden(true), 750));
+    timers.current.push(window.setTimeout(() => setHidden(true), 300));
   }, []);
 
   const enter = useCallback(() => {
     if (started.current) return;
     started.current = true;
     setPhase("open");
-    timers.current.push(window.setTimeout(() => setPhase("zoom"), 2000));
-    timers.current.push(window.setTimeout(finish, 2700));
+    timers.current.push(window.setTimeout(() => setPhase("zoom"), 1300));
+    timers.current.push(window.setTimeout(finish, 3500));
   }, [finish]);
 
   useEffect(() => {
@@ -333,7 +333,6 @@ export function Intro() {
         </span>
       </button>
 
-      <div className="intro-flash" aria-hidden />
     </div>
   );
 }
