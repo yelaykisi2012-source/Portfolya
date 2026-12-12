@@ -101,6 +101,7 @@ const en = {
   },
   skills: {
     label: "Skills",
+    marqueeLabel: "Tools I work with",
     title: "The stack behind the work.",
     lede:
       "Tools I use now. I add to this list by building, not by reading about it. Every project on GitHub shows how I use them.",
@@ -399,6 +400,7 @@ const uz: typeof en = {
   },
   skills: {
     label: "Ko'nikmalar",
+    marqueeLabel: "Ishlatadigan vositalarim",
     title: "Ish orqasidagi texnologiyalar.",
     lede:
       "Hozir ishlatadigan vositalarim. Bu ro'yxatni o'qish bilan emas, qurish bilan to'ldiraman. Har bir loyiha ularni qanday ishlatishimni ko'rsatadi.",

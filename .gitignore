@@ -38,3 +38,6 @@ next-env.d.ts
 
 # temp
 /tmp
+
+# design reference videos
+AQN_*.mp4

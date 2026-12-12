@@ -65,25 +65,20 @@ export function Nav() {
         {c.nav.skip}
       </a>
 
-      <header className="fixed inset-x-0 top-0 z-50">
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
+          scrolled
+            ? "border-b border-white/[0.07] bg-ink/80 backdrop-blur-xl"
+            : "border-b border-transparent"
+        }`}
+      >
         <div className="shell">
-          <div
-            className={`mt-3 flex items-center justify-between rounded-full py-2 pl-3 pr-2 transition-all duration-500 sm:mt-5 sm:pl-4 ${
-              scrolled
-                ? "glass shadow-[0_24px_60px_-30px_rgba(0,0,0,0.95)]"
-                : "border border-transparent"
-            }`}
-          >
-            <a href={sectionHref("#top")} className="group flex items-center gap-2.5" aria-label={`${site.name} — home`}>
-              <span className="grid h-8 w-8 place-items-center rounded-[10px] bg-lime font-display text-[11px] font-semibold tracking-tight text-ink transition-transform duration-500 group-hover:rotate-[-8deg]">
-                {site.initials}
-              </span>
-              <span className="hidden text-[13px] font-medium tracking-tight text-bone sm:block">
+          <div className="flex h-16 items-center justify-between gap-4 sm:h-[74px]">
+            <a href={sectionHref("#top")} className="group flex items-center gap-2" aria-label={`${site.name} — home`}>
+              <span className="font-display text-[15px] font-semibold tracking-tight text-bone sm:text-base">
                 {site.name}
-                <span className="ml-2 font-mono text-[9px] uppercase tracking-[0.18em] text-bone-faint">
-                  / dev
-                </span>
               </span>
+              <span className="h-1.5 w-1.5 rounded-full bg-lime transition-transform duration-500 group-hover:scale-150" />
             </a>
 
             <nav aria-label="Primary" className="hidden items-center gap-0.5 md:flex">
@@ -116,15 +111,17 @@ export function Nav() {
               </Link>
               <LanguageToggle className="hidden sm:flex" />
 
-              <Magnetic strength={8} className="hidden md:inline-flex">
-                <a
-                  href={sectionHref("#contact")}
-                  className="group inline-flex items-center gap-2 rounded-full border border-lime/30 bg-lime/10 px-4 py-2 text-[12.5px] font-medium text-lime transition-colors duration-300 hover:bg-lime hover:text-ink"
-                >
-                  {c.nav.talk}
-                  <ArrowUpRight className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-              </Magnetic>
+              <span className="hidden md:inline-flex">
+                <Magnetic strength={8}>
+                  <a
+                    href={sectionHref("#contact")}
+                    className="group inline-flex items-center gap-2 rounded-full bg-lime px-4 py-2 text-[12.5px] font-medium text-ink transition-colors duration-300 hover:bg-lime-bright"
+                  >
+                    {c.nav.talk}
+                    <ArrowUpRight className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                </Magnetic>
+              </span>
 
               <button
                 type="button"

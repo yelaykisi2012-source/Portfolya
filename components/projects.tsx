@@ -101,7 +101,7 @@ function ProjectFrame({
       rel={external ? "noreferrer noopener" : undefined}
       data-cursor={openLabel}
       aria-label={`${project.title} — ${openLabel}`}
-      className="group/frame relative block overflow-hidden rounded-[24px] border border-white/[0.09] bg-ink-card"
+      className="group/frame relative block overflow-hidden rounded-[28px] border border-white/[0.09] bg-ink-card"
     >
       <div className={`relative overflow-hidden ${ratio}`}>
         <motion.div
@@ -155,7 +155,7 @@ export function Projects() {
   const [featured, ...rest] = w.projects;
 
   return (
-    <section id="work" className="relative border-t border-white/[0.06] py-24 sm:py-28 lg:py-36">
+    <section id="work" className="relative border-t border-white/[0.06] bg-ink-soft/40 py-24 sm:py-28 lg:py-36">
       <div className="shell">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -181,6 +181,23 @@ export function Projects() {
 
         <Reveal delay={0.05}>
           <p className="mt-4 max-w-[62ch] text-[13px] leading-relaxed text-bone-faint">{w.note}</p>
+        </Reveal>
+
+        <Reveal delay={0.06}>
+          <div className="mt-8 flex flex-wrap items-center gap-2 border-y border-white/[0.07] py-3">
+            <span className="rounded-full bg-lime px-3.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-ink">
+              {w.allWork}
+            </span>
+            {w.projects.map((project) => (
+              <Link
+                key={project.slug}
+                href={`/work/${project.slug}`}
+                className="rounded-full border border-white/10 px-3.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-bone-dim transition-colors hover:border-lime/40 hover:text-lime"
+              >
+                {project.title}
+              </Link>
+            ))}
+          </div>
         </Reveal>
 
         {/* featured project */}

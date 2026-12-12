@@ -10,21 +10,21 @@ const config: Config = {
     extend: {
       colors: {
         ink: {
-          DEFAULT: "#050506",
-          soft: "#08090A",
-          card: "#0B0C0E",
-          line: "#1A1C1F",
+          DEFAULT: "#0E1009",
+          soft: "#11140C",
+          card: "#171B10",
+          line: "#262B1B",
         },
         bone: {
           DEFAULT: "#ECEDE6",
-          dim: "#A2A49C",
-          faint: "#83857C",
+          dim: "#A6A99B",
+          faint: "#878B79",
         },
         lime: {
-          DEFAULT: "#D6FF3F",
-          bright: "#E4FF7A",
-          deep: "#93B52A",
-          shade: "#3F4A18",
+          DEFAULT: "#C9F45A",
+          bright: "#E0FF8F",
+          deep: "#8FB32A",
+          shade: "#3B4718",
         },
       },
       fontFamily: {
