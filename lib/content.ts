@@ -71,6 +71,12 @@ const en = {
     now: "Now",
     nowText: "Building public projects and looking for a first full-time role.",
   },
+  intro: {
+    enter: "Enter",
+    skip: "Skip intro",
+    hint: "Click to open the portfolio",
+    label: "Portfolio 2026",
+  },
   about: {
     label: "About",
     title: "A developer who cares about",
@@ -369,6 +375,12 @@ const uz: typeof en = {
     scroll: "Pastga suring",
     now: "Hozir",
     nowText: "Ochiq loyihalar yaratyapman va birinchi ish joyimni qidiryapman.",
+  },
+  intro: {
+    enter: "Kirish",
+    skip: "Kirishni o'tkazib yuborish",
+    hint: "Portfolio'ni ochish uchun bosing",
+    label: "Portfolio 2026",
   },
   about: {
     label: "Men haqimda",
