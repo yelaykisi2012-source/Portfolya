@@ -48,10 +48,17 @@ export function Cursor() {
     };
   }, [x, y]);
 
+  /* Clear a label when the element under the pointer goes away. */
+  useEffect(() => {
+    const reset = () => setLabel(null);
+    window.addEventListener("cursor-reset", reset);
+    return () => window.removeEventListener("cursor-reset", reset);
+  }, []);
+
   if (!enabled) return null;
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 z-[90] hidden lg:block">
+    <div aria-hidden className="pointer-events-none fixed inset-0 z-[120]">
       <motion.div
         className="absolute left-0 top-0 h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70 mix-blend-screen blur-2xl"
         style={{

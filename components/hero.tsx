@@ -97,7 +97,7 @@ export function Hero() {
               <div className="flex flex-wrap items-center gap-3 font-mono text-[9.5px] uppercase tracking-[0.22em] text-bone-faint sm:text-[10px]">
                 <span className="h-px w-8 bg-lime/60" />
                 <span>{site.role[locale]}</span>
-                <span className="h-1 w-1 rounded-full bg-bone-faint/50" />
+                <span className="hidden h-1 w-1 rounded-full bg-bone-faint/50 sm:block" />
                 <span>{site.location[locale]}</span>
               </div>
             </FadeIn>
