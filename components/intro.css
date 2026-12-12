@@ -67,6 +67,12 @@
   filter: blur(7px);
 }
 
+/* The laptop leaves first, so it never hangs at the top over the site. */
+.intro.is-zoom .intro-laptop-wrap {
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+
 /* The diorama dissolves while the real site comes through. */
 .intro.is-zoom {
   opacity: 0;
