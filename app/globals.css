@@ -163,6 +163,16 @@ body.chrome-hidden .fixed {
   display: none !important;
 }
 
+/* Standalone pages hide the custom cursor, so keep the native one. */
+html.cursor-ready.chrome-hidden,
+html.cursor-ready.chrome-hidden a,
+html.cursor-ready.chrome-hidden button,
+html.cursor-ready body.chrome-hidden,
+html.cursor-ready body.chrome-hidden a,
+html.cursor-ready body.chrome-hidden button {
+  cursor: auto;
+}
+
 /* Custom cursor: the native pointer stays until JS adds the class. */
 html.cursor-ready,
 html.cursor-ready a,

@@ -67,6 +67,22 @@ export function Footer() {
                   Offline demo
                 </Link>
               </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => {
+                    try {
+                      sessionStorage.removeItem("intro-seen");
+                    } catch {
+                      /* ignore */
+                    }
+                    window.location.href = "/";
+                  }}
+                  className="text-[12.5px] text-bone-dim transition-colors hover:text-bone"
+                >
+                  {f.replay}
+                </button>
+              </li>
             </ul>
           </nav>
 

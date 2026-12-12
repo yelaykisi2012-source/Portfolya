@@ -337,6 +337,7 @@ const en = {
     rights: "All rights reserved.",
     builtWith: "Built with Next.js",
     backToTop: "Back to top",
+    replay: "Replay intro",
   },
 };
 
@@ -642,6 +643,7 @@ const uz: typeof en = {
     rights: "Barcha huquqlar himoyalangan.",
     builtWith: "Next.js bilan yaratilgan",
     backToTop: "Yuqoriga",
+    replay: "Ochilishni qayta ko'rish",
   },
 };
 

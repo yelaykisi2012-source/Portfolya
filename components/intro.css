@@ -412,13 +412,33 @@
 
 .intro-base {
   position: relative;
-  height: clamp(46px, 6.4vw, 92px);
+  height: clamp(70px, 9vw, 140px);
   margin-top: -1px;
-  background: linear-gradient(180deg, #d3d8dc 0%, #aab1b7 45%, #7c848b 100%);
-  clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
-  transform: perspective(700px) rotateX(54deg);
+  border-radius: 8px 8px 16px 16px;
+  background: linear-gradient(180deg, #eef1f3 0%, #c9ced3 35%, #9aa1a8 100%);
+  transform: perspective(700px) rotateX(58deg);
   transform-origin: top center;
-  box-shadow: 0 24px 34px rgba(0, 0, 0, 0.55);
+  box-shadow:
+    0 26px 36px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  overflow: hidden;
+}
+
+.intro-base::before {
+  content: "";
+  position: absolute;
+  inset: 10% 6% auto;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.intro-base::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 12%;
+  background: linear-gradient(180deg, #8b9299, #666d73);
 }
 
 .intro-lid-logo {
