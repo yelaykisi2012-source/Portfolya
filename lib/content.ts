@@ -149,7 +149,7 @@ const en = {
     label: "Selected work",
     title: "Real projects,",
     accent: "in detail.",
-    note: "These three are public on my GitHub. Open a demo, read the code, or read the full story.",
+    note: "Five projects from my GitHub. Read the code or open the full story.",
     counter: "Projects",
     live: "Live",
     caseStudy: "Read case study",
@@ -164,114 +164,271 @@ const en = {
     buttons: { demo: "Live Demo", source: "Source Code", open: "Open project" },
     projects: [
       {
-        index: "01",
-        slug: "nextora",
-        title: "NEXTORA",
-        category: "CareerTech product demo",
-        study: {
-          summary:
-            "A working product demo for an AI career-guidance platform for students in Uzbekistan.",
-          facts: [
-            { label: "Type", value: "Product demo" },
-            { label: "Stack", value: "HTML · CSS · JavaScript" },
-            { label: "Status", value: "Live on Vercel" },
+        "index": "01",
+        "slug": "burger-kingg",
+        "title": "Burger Kingg",
+        "category": "Food ordering app",
+        "study": {
+          "summary": "A burger shop site with a live constructor, a cart, checkout and a Telegram bot that takes the orders.",
+          "facts": [
+            {
+              "label": "Type",
+              "value": "Food ordering app"
+            },
+            {
+              "label": "Stack",
+              "value": "JavaScript · Node.js · Express"
+            },
+            {
+              "label": "Status",
+              "value": "Source on GitHub"
+            }
           ],
-          sections: [
+          "sections": [
             {
-              title: "The brief",
-              body: "NEXTORA presents an AI career platform for young people in Uzbekistan. The goal was a demo that feels like a finished product, not a slide deck.",
+              "title": "The brief",
+              "body": "Burger Kingg is a local burger shop. The site had to take orders from a phone, show the full menu and send each order to the shop without a separate till."
             },
             {
-              title: "What I built",
-              body: "A landing page and a working demo flow: a career finder, job simulators, an AI mentor view and a skill passport. All screens are in Uzbek and built with plain HTML, CSS and JavaScript, so the demo loads fast and needs no backend.",
+              "title": "What I built",
+              "body": "A menu with filters, a burger constructor with a live price, a cart, a checkout page and a Telegram bot for order confirmation. Login also runs through Telegram: the site shows a code and the bot confirms it. The site has UZ/RU switching, dark mode, a loyalty counter (five burgers, one free) and a service worker for offline install."
             },
             {
-              title: "What comes next",
-              body: "The demo uses sample data. The next step is real accounts, a database and a working recommendation model.",
-            },
+              "title": "How it works",
+              "body": "The front end is plain HTML, CSS and JavaScript. A small Express server keeps the Telegram token and talks to the bot. The cart stays in the browser; the bot sends the order to the shop."
+            }
           ],
-          highlights: ["Uzbek-first interface", "Interactive demo flow", "Static site, no backend"],
+          "highlights": [
+            "Telegram bot ordering",
+            "Live burger constructor",
+            "UZ / RU and dark mode",
+            "Installable PWA"
+          ]
         },
-        description:
-          "An AI career-guidance concept for students in Uzbekistan. The working demo has a career finder, job simulations and a skill passport.",
-        stack: ["HTML", "CSS", "JavaScript"],
-        image: "/images/project-01.jpg",
-        demo: "https://nextora-beige.vercel.app",
-        source: "https://github.com/yelaykisi2012-source/NEXTORa",
+        "description": "A burger shop site with a live constructor, cart, checkout and a Telegram bot for orders. Plain JavaScript on the front, Express on the back.",
+        "stack": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Node.js",
+          "Express",
+          "Telegram Bot API"
+        ],
+        "image": "/images/work-burger-king.jpg",
+        "demo": "",
+        "source": "https://github.com/yelaykisi2012-source/Burger_King"
       },
       {
-        index: "02",
-        slug: "15-noyabr",
-        title: "15-noyabr",
-        category: "Story site",
-        study: {
-          summary:
-            "A cinematic anniversary site built for Axror and Yulduz: 15 years in one scrolling story.",
-          facts: [
-            { label: "Type", value: "Story site" },
-            { label: "Stack", value: "React · TypeScript · Vite" },
-            { label: "Status", value: "Live on Vercel" },
+        "index": "02",
+        "slug": "skillarena",
+        "title": "SkillArena",
+        "category": "Competitive platform",
+        "study": {
+          "summary": "A platform where people battle their skills and the community votes on the better submission.",
+          "facts": [
+            {
+              "label": "Type",
+              "value": "Web platform"
+            },
+            {
+              "label": "Stack",
+              "value": "React · Node.js · MongoDB"
+            },
+            {
+              "label": "Status",
+              "value": "In development"
+            }
           ],
-          sections: [
+          "sections": [
             {
-              title: "The brief",
-              body: "A personal gift for a 15-year wedding anniversary. The site needed to feel like a short film: quiet, warm and emotional.",
+              "title": "The idea",
+              "body": "SkillArena is a place to challenge someone at design, code or math. Two people submit their work, and the community votes on the better one."
             },
             {
-              title: "What I built",
-              body: "A timeline, scroll-driven scenes, gold typography and optional background music, built with React 19, TypeScript, Vite and Motion. The audio only starts after a click.",
+              "title": "What I built",
+              "body": "JWT login, profiles with wins and losses, battles with two submissions (text or files), voting with duplicate checks, a leaderboard, and comments with replies and likes. Socket.io keeps votes and comments live. The API uses Express, MongoDB and Mongoose, with helmet, CORS and rate limits."
             },
             {
-              title: "What I learned",
-              body: "Timing matters more than effects. Small delays and soft transitions made the story feel calm.",
-            },
+              "title": "How it runs",
+              "body": "A Docker Compose file starts MongoDB, a Node backend on port 5000 and a React front end on port 3000. The front end uses React Query, React Router and Tailwind CSS."
+            }
           ],
-          highlights: ["Scroll-driven scenes", "Optional background music", "Mobile-first layout"],
+          "highlights": [
+            "Live voting with Socket.io",
+            "JWT auth and profiles",
+            "Leaderboard and comments",
+            "Docker Compose setup"
+          ]
         },
-        description:
-          "A long-form anniversary story built in TypeScript. It has a timeline, scroll animation and optional background music.",
-        stack: ["TypeScript", "CSS", "HTML"],
-        image: "/images/project-02.jpg",
-        demo: "https://15-noyabr.vercel.app",
-        source: "https://github.com/yelaykisi2012-source/15-noyabr",
+        "description": "A competitive skill platform: two submissions, community voting, live results, a leaderboard and comments. React, Node.js, MongoDB and Socket.io.",
+        "stack": [
+          "React",
+          "Node.js",
+          "MongoDB",
+          "Socket.io",
+          "Tailwind CSS"
+        ],
+        "image": "/images/work-skillarena.jpg",
+        "demo": "",
+        "source": "https://github.com/yelaykisi2012-source/DuelUp-"
       },
       {
-        index: "03",
-        slug: "ksenus-ai",
-        title: "KSENUS AI",
-        category: "Personal AI assistant — source only",
-        description:
-          "KSENUS AI is a personal assistant for Windows: chat with memory, tasks and reminders, voice in and out, a local dashboard and a Telegram account. The source is public; the hosted demo is offline.",
-        stack: ["Python", "FastAPI", "OpenAI", "SQLite"],
-        study: {
-          summary:
-            "A personal AI assistant that runs on a Windows PC and talks through a local dashboard and Telegram.",
-          facts: [
-            { label: "Type", value: "Desktop + Telegram app" },
-            { label: "Stack", value: "Python · FastAPI · OpenAI · SQLite" },
-            { label: "Status", value: "Source public, demo offline" },
+        "index": "03",
+        "slug": "typetest",
+        "title": "TypeTest",
+        "category": "Typing test",
+        "study": {
+          "summary": "A typing speed test with live WPM, accuracy and a result chart.",
+          "facts": [
+            {
+              "label": "Type",
+              "value": "Web app"
+            },
+            {
+              "label": "Stack",
+              "value": "HTML · CSS · JavaScript"
+            },
+            {
+              "label": "Status",
+              "value": "Source on GitHub"
+            }
           ],
-          sections: [
+          "sections": [
             {
-              title: "The idea",
-              body: "KSENUS is a private assistant with a long memory. It holds a conversation in Uzbek or English, keeps tasks and reminders, and checks in at night.",
+              "title": "The brief",
+              "body": "A small tool to measure typing speed without ads or sign-up. It had to work in Uzbek, Russian and English."
             },
             {
-              title: "What I built",
-              body: "A FastAPI backend with an OpenAI tool loop, SQLite memory, scheduled reminders and a local dashboard. Voice input and output run through OpenAI speech models and FFmpeg. A Telethon user account connects it to Telegram chats and calls.",
+              "title": "What I built",
+              "body": "Tests of 15, 30, 60 or 120 seconds and of 10, 25, 50 or 100 words. The page shows a live timer, highlights each character, and reports WPM, accuracy and a WPM chart at the end. Sound and language can be switched, and Tab+Enter restarts the test."
             },
             {
-              title: "Safety and tests",
-              body: "Shell and file tools stay inside one project folder and refuse dangerous commands. Sensitive actions need a single-use confirmation. The project ships with 476 automated tests that need no network or keys.",
-            },
+              "title": "What I learned",
+              "body": "The timer is the easy part. The hard part is keeping the caret, the word wrap and the hidden input in sync while the user types fast."
+            }
           ],
-          highlights: ["476 automated tests", "Folder-sandboxed computer agent", "Voice in and out"],
+          "highlights": [
+            "Live WPM and accuracy",
+            "Time and word modes",
+            "UZ / RU / EN",
+            "Result chart"
+          ]
         },
-        image: "/images/project-03.jpg",
-        demo: "",
-        source: "https://github.com/yelaykisi2012-source/Ai-agent",
+        "description": "A typing test with time and word modes, live WPM, accuracy and a chart. Built with plain JavaScript, no framework.",
+        "stack": [
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ],
+        "image": "/images/work-typetest.jpg",
+        "demo": "",
+        "source": "https://github.com/yelaykisi2012-source/Monkey-type"
       },
-    ],
+      {
+        "index": "04",
+        "slug": "termez",
+        "title": "Termez",
+        "category": "Tourism guide",
+        "study": {
+          "summary": "A guide to Termez: its history, landmarks, food, climate and an interactive 3D map.",
+          "facts": [
+            {
+              "label": "Type",
+              "value": "Tourism site"
+            },
+            {
+              "label": "Stack",
+              "value": "HTML · CSS · JavaScript"
+            },
+            {
+              "label": "Status",
+              "value": "Source on GitHub"
+            }
+          ],
+          "sections": [
+            {
+              "title": "The brief",
+              "body": "Termez is one of the oldest cities in Central Asia, but it has little web presence. The site had to show its history and help a visitor plan a trip."
+            },
+            {
+              "title": "What I built",
+              "body": "A long-scroll guide with sections for history, six landmarks, local food, climate, a photo gallery and contact. Every photo links to its source. A separate page shows the districts as a 3D model that the user can rotate."
+            },
+            {
+              "title": "What I learned",
+              "body": "The photos and the history carry the page. The 3D view is a bonus, not the main event."
+            }
+          ],
+          "highlights": [
+            "Six landmarks",
+            "3D district map",
+            "Photo gallery",
+            "Mobile layout"
+          ]
+        },
+        "description": "A tourism guide to Termez with history, landmarks, food, climate and an interactive 3D map.",
+        "stack": [
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ],
+        "image": "/images/work-termez.jpg",
+        "demo": "",
+        "source": "https://github.com/yelaykisi2012-source/Not-fount"
+      },
+      {
+        "index": "05",
+        "slug": "spaceedu",
+        "title": "SpaceEdu",
+        "category": "Space education landing",
+        "study": {
+          "summary": "A cinematic space-education landing page with Earth, Venus and Mars, and a custom 404 screen.",
+          "facts": [
+            {
+              "label": "Type",
+              "value": "Landing page"
+            },
+            {
+              "label": "Stack",
+              "value": "HTML · CSS · JavaScript"
+            },
+            {
+              "label": "Status",
+              "value": "Source on GitHub"
+            }
+          ],
+          "sections": [
+            {
+              "title": "The brief",
+              "body": "A landing page for a space education platform. It had to feel like a film: full-screen video, a large planet name and one clear call to action."
+            },
+            {
+              "title": "What I built",
+              "body": "One self-contained HTML file. Earth is the featured planet; Venus and Mars sit at the edges. A click swaps the video, the headline and the description. The page also has dialogs for tuition, tutorials, blog and enroll, a mobile menu, and a custom 404 screen with its own animation. Videos load only when needed."
+            },
+            {
+              "title": "What I learned",
+              "body": "A single file can still feel premium. Good timing, lazy video and a clean type scale do more than a heavy framework."
+            }
+          ],
+          "highlights": [
+            "Planet switching",
+            "Full-screen video",
+            "Custom 404",
+            "Single HTML file"
+          ]
+        },
+        "description": "A cinematic space-education landing page with three switchable planets, full-screen video and a custom 404.",
+        "stack": [
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ],
+        "image": "/images/work-spaceedu.jpg",
+        "demo": "",
+        "source": "https://github.com/yelaykisi2012-source/Galaktika"
+      }
+    ]
   },
   journey: {
     label: "Experience",
@@ -300,7 +457,7 @@ const en = {
           "Built and deployed web apps with React, Next.js, TypeScript and Node.js.",
           "Used Python and PHP for smaller projects and experiments.",
         ],
-        achievements: ["29 public repositories", "Live demos on Vercel"],
+        achievements: ["35 public repositories", "Live demos on Vercel"],
       },
       {
         company: "Start",
@@ -455,7 +612,7 @@ const uz: typeof en = {
     label: "Tanlangan ishlar",
     title: "Haqiqiy loyihalar,",
     accent: "batafsil.",
-    note: "Uchtasi GitHub'da ochiq. Demoni oching, kodini o'qing yoki to'liq hikoyasini o'qing.",
+    note: "GitHub'dagi besh loyiha. Kodni o'qing yoki to'liq hikoyani oching.",
     counter: "Loyihalar",
     live: "Jonli",
     caseStudy: "Loyiha tafsiloti",
@@ -470,114 +627,271 @@ const uz: typeof en = {
     buttons: { demo: "Jonli demo", source: "Kod", open: "Loyihani ochish" },
     projects: [
       {
-        index: "01",
-        slug: "nextora",
-        title: "NEXTORA",
-        category: "CareerTech mahsulot demosi",
-        study: {
-          summary:
-            "O'zbekistondagi o'quvchilar uchun AI yordamida kasb tanlash platformasining ishlaydigan demosi.",
-          facts: [
-            { label: "Turi", value: "Mahsulot demosi" },
-            { label: "Texnologiya", value: "HTML · CSS · JavaScript" },
-            { label: "Holat", value: "Vercel'da jonli" },
+        "index": "01",
+        "slug": "burger-kingg",
+        "title": "Burger Kingg",
+        "category": "Ovqat buyurtma qilish ilovasi",
+        "study": {
+          "summary": "Burger do'koni sayti: jonli konstruktor, savat, checkout va buyurtmalarni qabul qiladigan Telegram bot.",
+          "facts": [
+            {
+              "label": "Turi",
+              "value": "Ovqat buyurtma qilish ilovasi"
+            },
+            {
+              "label": "Texnologiya",
+              "value": "JavaScript · Node.js · Express"
+            },
+            {
+              "label": "Holat",
+              "value": "Kod GitHub'da"
+            }
           ],
-          sections: [
+          "sections": [
             {
-              title: "Vazifa",
-              body: "NEXTORA O'zbekistondagi yoshlar uchun AI kasb platformasini taqdim etadi. Maqsad — slayd emas, tayyor mahsulotga o'xshaydigan demo.",
+              "title": "Vazifa",
+              "body": "Burger Kingg — mahalliy burger do'koni. Sayt telefondan buyurtma qabul qilishi, to'liq menyuni ko'rsatishi va har bir buyurtmani alohida kassa apparatisiz do'konga yuborishi kerak edi."
             },
             {
-              title: "Nima qurdim",
-              body: "Landing sahifa va ishlaydigan demo oqimi: kasb topish, ish simulyatorlari, AI mentor ko'rinishi va ko'nikma pasporti. Barcha ekranlar o'zbek tilida va oddiy HTML, CSS, JavaScript'da qurilgan. Shuning uchun demo tez yuklanadi va backend talab qilmaydi.",
+              "title": "Nima qurdim",
+              "body": "Filtrli menyu, jonli narx bilan burger konstruktori, savat, checkout sahifasi va buyurtmani tasdiqlaydigan Telegram bot. Kirish ham Telegram orqali: sayt kod ko'rsatadi, bot tasdiqlaydi. Saytda UZ/RU almashtirish, tungi rejim, sodiqlik hisoblagichi (besh burgerga bittasi bepul) va oflayn o'rnatish uchun service worker bor."
             },
             {
-              title: "Keyingi qadam",
-              body: "Demo namunali ma'lumot ishlatadi. Keyingi qadam — haqiqiy akkauntlar, ma'lumotlar bazasi va ishlaydigan tavsiya modeli.",
-            },
+              "title": "Qanday ishlaydi",
+              "body": "Frontend — oddiy HTML, CSS va JavaScript. Kichik Express server Telegram tokenini saqlaydi va bot bilan gaplashadi. Savat brauzerda qoladi; bot buyurtmani do'konga yuboradi."
+            }
           ],
-          highlights: ["O'zbek tiliga moslashgan interfeys", "Interaktiv demo oqimi", "Backendsiz statik sayt"],
+          "highlights": [
+            "Telegram bot orqali buyurtma",
+            "Jonli burger konstruktori",
+            "UZ / RU va tungi rejim",
+            "O'rnatiladigan PWA"
+          ]
         },
-        description:
-          "O'zbekistondagi o'quvchilar uchun AI yordamida kasb tanlash g'oyasi. Demoda kasb topish, ish simulyatsiyalari va ko'nikma pasporti bor.",
-        stack: ["HTML", "CSS", "JavaScript"],
-        image: "/images/project-01.jpg",
-        demo: "https://nextora-beige.vercel.app",
-        source: "https://github.com/yelaykisi2012-source/NEXTORa",
+        "description": "Burger do'koni sayti: jonli konstruktor, savat, checkout va buyurtmalar uchun Telegram bot. Old tomonda oddiy JavaScript, orqada Express.",
+        "stack": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Node.js",
+          "Express",
+          "Telegram Bot API"
+        ],
+        "image": "/images/work-burger-king.jpg",
+        "demo": "",
+        "source": "https://github.com/yelaykisi2012-source/Burger_King"
       },
       {
-        index: "02",
-        slug: "15-noyabr",
-        title: "15-noyabr",
-        category: "Hikoya sayti",
-        study: {
-          summary:
-            "Axror va Yulduz uchun kinematik yubiley sayti: 15 yil bir scroll hikoyasida.",
-          facts: [
-            { label: "Turi", value: "Hikoya sayti" },
-            { label: "Texnologiya", value: "React · TypeScript · Vite" },
-            { label: "Holat", value: "Vercel'da jonli" },
+        "index": "02",
+        "slug": "skillarena",
+        "title": "SkillArena",
+        "category": "Raqobat platformasi",
+        "study": {
+          "summary": "Odamlar o'z ko'nikmalarida bellashadigan va jamoa eng yaxshi ishni tanlaydigan platforma.",
+          "facts": [
+            {
+              "label": "Turi",
+              "value": "Veb-platforma"
+            },
+            {
+              "label": "Texnologiya",
+              "value": "React · Node.js · MongoDB"
+            },
+            {
+              "label": "Holat",
+              "value": "Ishlab chiqilmoqda"
+            }
           ],
-          sections: [
+          "sections": [
             {
-              title: "Vazifa",
-              body: "15 yillik to'y yubileyi uchun shaxsiy sovg'a. Sayt qisqa film kabi sokin, iliq va hissiy bo'lishi kerak edi.",
+              "title": "G'oya",
+              "body": "SkillArena — dizayn, kod yoki matematikada kimnidir chaqirish joyi. Ikki kishi ishini yuboradi, jamoa yaxshisini tanlaydi."
             },
             {
-              title: "Nima qurdim",
-              body: "Vaqt chizig'i, scroll bilan boshqariladigan sahnalar, oltin tipografiya va ixtiyoriy fon musiqasi. React 19, TypeScript, Vite va Motion bilan qurilgan. Musiqa faqat bosilgandan keyin yangraydi.",
+              "title": "Nima qurdim",
+              "body": "JWT kirish, g'alaba va mag'lubiyatli profillar, ikki yuborishli bellashuvlar (matn yoki fayl), takroriy ovozni bloklaydigan ovoz berish, reyting jadvali, javob va laykli izohlar. Socket.io ovoz va izohlarni jonli yangilaydi. API Express, MongoDB va Mongoose'da; helmet, CORS va so'rov cheklovlari bor."
             },
             {
-              title: "Nima o'rgandim",
-              body: "Effektlardan ko'ra vaqt muhimroq. Kichik kechikishlar va yumshoq o'tishlar hikoyani xotirjam qildi.",
-            },
+              "title": "Qanday ishlaydi",
+              "body": "Docker Compose MongoDB'ni, 5000-portdagi Node backendni va 3000-portdagi React frontendni ishga tushiradi. Frontend React Query, React Router va Tailwind CSS ishlatadi."
+            }
           ],
-          highlights: ["Scroll bilan boshqariladigan sahnalar", "Ixtiyoriy fon musiqasi", "Telefon uchun qurilgan"],
+          "highlights": [
+            "Socket.io bilan jonli ovoz",
+            "JWT kirish va profillar",
+            "Reyting va izohlar",
+            "Docker Compose sozlamasi"
+          ]
         },
-        description:
-          "TypeScript'da qurilgan uzun hikoya sayti. Unda vaqt chizig'i, scroll animatsiyasi va ixtiyoriy fon musiqasi bor.",
-        stack: ["TypeScript", "CSS", "HTML"],
-        image: "/images/project-02.jpg",
-        demo: "https://15-noyabr.vercel.app",
-        source: "https://github.com/yelaykisi2012-source/15-noyabr",
+        "description": "Raqobat platformasi: ikki ish, jamoa ovozi, jonli natijalar, reyting va izohlar. React, Node.js, MongoDB va Socket.io.",
+        "stack": [
+          "React",
+          "Node.js",
+          "MongoDB",
+          "Socket.io",
+          "Tailwind CSS"
+        ],
+        "image": "/images/work-skillarena.jpg",
+        "demo": "",
+        "source": "https://github.com/yelaykisi2012-source/DuelUp-"
       },
       {
-        index: "03",
-        slug: "ksenus-ai",
-        title: "KSENUS AI",
-        category: "Shaxsiy AI yordamchi — faqat kod",
-        description:
-          "KSENUS AI — Windows uchun shaxsiy yordamchi: xotirali suhbat, vazifalar va eslatmalar, ovozli kirish-chiqish, mahalliy panel va Telegram akkaunti. Kod ochiq, jonli demo hozir ishlamaydi.",
-        stack: ["Python", "FastAPI", "OpenAI", "SQLite"],
-        study: {
-          summary:
-            "Windows kompyuterda ishlaydigan va mahalliy panel hamda Telegram orqali gaplashadigan shaxsiy AI yordamchi.",
-          facts: [
-            { label: "Turi", value: "Desktop + Telegram ilova" },
-            { label: "Texnologiya", value: "Python · FastAPI · OpenAI · SQLite" },
-            { label: "Holat", value: "Kod ochiq, demo o'chirilgan" },
+        "index": "03",
+        "slug": "typetest",
+        "title": "TypeTest",
+        "category": "Yozish tezligi testi",
+        "study": {
+          "summary": "Jonli WPM, aniqlik va natija grafigi bilan yozish tezligi testi.",
+          "facts": [
+            {
+              "label": "Turi",
+              "value": "Veb-ilova"
+            },
+            {
+              "label": "Texnologiya",
+              "value": "HTML · CSS · JavaScript"
+            },
+            {
+              "label": "Holat",
+              "value": "Kod GitHub'da"
+            }
           ],
-          sections: [
+          "sections": [
             {
-              title: "G'oya",
-              body: "KSENUS uzoq xotiraga ega shaxsiy yordamchi. U o'zbek yoki ingliz tilida suhbatlashadi, vazifalar va eslatmalarni saqlaydi, kechasi holatni tekshiradi.",
+              "title": "Vazifa",
+              "body": "Reklama va ro'yxatdan o'tishsiz yozish tezligini o'lchaydigan kichik vosita. U o'zbek, rus va ingliz tillarida ishlashi kerak edi."
             },
             {
-              title: "Nima qurdim",
-              body: "FastAPI backend, OpenAI tool loop, SQLite xotira, rejalashtirilgan eslatmalar va mahalliy panel. Ovoz kirish-chiqishi OpenAI speech modellari va FFmpeg orqali ishlaydi. Telethon akkaunti uni Telegram suhbatlari va qo'ng'iroqlariga ulaydi.",
+              "title": "Nima qurdim",
+              "body": "15, 30, 60 yoki 120 soniyalik va 10, 25, 50 yoki 100 so'zlik testlar. Sahifada jonli taymer, har bir belgi rangda ajraladi, oxirida WPM, aniqlik va WPM grafigi chiqadi. Ovoz va tilni almashtirish mumkin, Tab+Enter testni qayta boshlaydi."
             },
             {
-              title: "Xavfsizlik va testlar",
-              body: "Shell va fayl vositalari bitta loyiha papkasida qoladi va xavfli buyruqlarni rad etadi. Muhim amallar bir martalik tasdiq talab qiladi. Loyihada tarmoq va kalitsiz ishlaydigan 476 ta avtomatik test bor.",
-            },
+              "title": "Nima o'rgandim",
+              "body": "Taymer — oson qismi. Qiyin qismi — foydalanuvchi tez yozganda karetka, satr ko'chishi va yashirin inputni bir holatda ushlab turish."
+            }
           ],
-          highlights: ["476 ta avtomatik test", "Papka bilan cheklangan kompyuter agenti", "Ovozli kirish va chiqish"],
+          "highlights": [
+            "Jonli WPM va aniqlik",
+            "Vaqt va so'z rejimlari",
+            "UZ / RU / EN",
+            "Natija grafigi"
+          ]
         },
-        image: "/images/project-03.jpg",
-        demo: "",
-        source: "https://github.com/yelaykisi2012-source/Ai-agent",
+        "description": "Vaqt va so'z rejimli yozish testi: jonli WPM, aniqlik va grafik. Oddiy JavaScript, freymvorksiz.",
+        "stack": [
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ],
+        "image": "/images/work-typetest.jpg",
+        "demo": "",
+        "source": "https://github.com/yelaykisi2012-source/Monkey-type"
       },
-    ],
+      {
+        "index": "04",
+        "slug": "termez",
+        "title": "Termez",
+        "category": "Turizm sayti",
+        "study": {
+          "summary": "Termez haqida qo'llanma: tarix, diqqatga sazovor joylar, taomlar, iqlim va interaktiv 3D xarita.",
+          "facts": [
+            {
+              "label": "Turi",
+              "value": "Turizm sayti"
+            },
+            {
+              "label": "Texnologiya",
+              "value": "HTML · CSS · JavaScript"
+            },
+            {
+              "label": "Holat",
+              "value": "Kod GitHub'da"
+            }
+          ],
+          "sections": [
+            {
+              "title": "Vazifa",
+              "body": "Termez — Markaziy Osiyodagi eng qadimiy shaharlardan biri, lekin internetda juda kam ma'lumot bor. Sayt uning tarixini ko'rsatishi va sayyohga safarni rejalashtirishda yordam berishi kerak edi."
+            },
+            {
+              "title": "Nima qurdim",
+              "body": "Tarix, oltita diqqatga sazovor joy, mahalliy taomlar, iqlim, foto galereya va aloqa bo'limlari bor uzun sahifa. Har bir rasm manbasiga bog'langan. Alohida sahifada tumanlar 3D model sifatida ko'rsatiladi va uni aylantirish mumkin."
+            },
+            {
+              "title": "Nima o'rgandim",
+              "body": "Sahifani rasmlar va tarix ko'taradi. 3D ko'rinish — asosiy voqea emas, bonus."
+            }
+          ],
+          "highlights": [
+            "Oltita joy",
+            "3D tuman xaritasi",
+            "Foto galereya",
+            "Mobil ko'rinish"
+          ]
+        },
+        "description": "Termez haqida turizm qo'llanmasi: tarix, joylar, taomlar, iqlim va interaktiv 3D xarita.",
+        "stack": [
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ],
+        "image": "/images/work-termez.jpg",
+        "demo": "",
+        "source": "https://github.com/yelaykisi2012-source/Not-fount"
+      },
+      {
+        "index": "05",
+        "slug": "spaceedu",
+        "title": "SpaceEdu",
+        "category": "Kosmos ta'limi landingi",
+        "study": {
+          "summary": "Earth, Venus va Mars bilan kinematik kosmos ta'limi landingi va maxsus 404 ekrani.",
+          "facts": [
+            {
+              "label": "Turi",
+              "value": "Landing sahifa"
+            },
+            {
+              "label": "Texnologiya",
+              "value": "HTML · CSS · JavaScript"
+            },
+            {
+              "label": "Holat",
+              "value": "Kod GitHub'da"
+            }
+          ],
+          "sections": [
+            {
+              "title": "Vazifa",
+              "body": "Kosmos ta'limi platformasi uchun landing. U film kabi tuyulishi kerak edi: to'liq ekranli video, katta sayyora nomi va bitta aniq harakat tugmasi."
+            },
+            {
+              "title": "Nima qurdim",
+              "body": "Bitta mustaqil HTML fayl. Earth — asosiy sayyora; Venus va Mars chetlarda turadi. Bosish video, sarlavha va tavsifni almashtiradi. Sahifada tuition, tutorials, blog va enroll uchun oynalar, mobil menyu va o'z animatsiyasiga ega maxsus 404 ekrani bor. Videolar faqat kerak bo'lganda yuklanadi."
+            },
+            {
+              "title": "Nima o'rgandim",
+              "body": "Bitta fayl ham premium tuyulishi mumkin. Yaxshi vaqt, dangasa video va toza shrift shkalasi og'ir freymvorkdan ko'proq beradi."
+            }
+          ],
+          "highlights": [
+            "Sayyora almashtirish",
+            "To'liq ekranli video",
+            "Maxsus 404",
+            "Bitta HTML fayl"
+          ]
+        },
+        "description": "Uch sayyorali, to'liq ekranli video va maxsus 404 ekranli kinematik kosmos ta'limi landingi.",
+        "stack": [
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ],
+        "image": "/images/work-spaceedu.jpg",
+        "demo": "",
+        "source": "https://github.com/yelaykisi2012-source/Galaktika"
+      }
+    ]
   },
   journey: {
     label: "Tajriba",
@@ -606,7 +920,7 @@ const uz: typeof en = {
           "React, Next.js, TypeScript va Node.js bilan ilovalar qurdim va joylashtirdim.",
           "Kichik loyihalar va tajribalar uchun Python va PHP ishlatdim.",
         ],
-        achievements: ["29 ta ochiq repozitoriy", "Vercel'da jonli demolar"],
+        achievements: ["35 ta ochiq repozitoriy", "Vercel'da jonli demolar"],
       },
       {
         company: "Boshlanish",

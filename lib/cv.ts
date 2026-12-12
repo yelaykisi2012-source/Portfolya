@@ -6,7 +6,7 @@
  * When a field is missing, the page shows an honest "to complete" placeholder.
  *
  * Projects are read from `lib/content.ts`, so the CV and the portfolio always
- * show the same three real projects. Edit their text there.
+ * show the same real projects. Edit their text there.
  */
 
 import { content, site } from "./content";
@@ -99,7 +99,7 @@ export const cv = {
         "Used Python and PHP for smaller projects and experiments.",
         "Published the work on GitHub and shipped live demos on Vercel.",
       ],
-      achievements: ["29 public repositories", "Live demos on Vercel", "476 automated tests in KSENUS AI"],
+      achievements: ["35 public repositories", "Live demos on Vercel", "Five detailed case studies"],
     },
   ] as CvExperience[],
 
