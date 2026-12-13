@@ -87,6 +87,12 @@ header {
     transition: var(--transition);
 }
 
+/* Til almashtirgich: inline oq rang yorug' fonda RU tugmasini ko'rinmas qilardi */
+.lang-switcher { display: flex; gap: 2px; background: rgba(0,0,0,0.05) !important; border: 1px solid var(--glass-border); }
+.lang-switcher .lang-btn { color: var(--text-main) !important; }
+.lang-switcher .lang-btn.active { color: #fff !important; }
+[data-theme="dark"] .lang-switcher { background: rgba(255,255,255,0.08) !important; border-color: rgba(255,255,255,0.06); }
+
 .logo {
     font-size: 26px;
     font-weight: 800;
