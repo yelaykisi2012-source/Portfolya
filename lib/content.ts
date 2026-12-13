@@ -222,13 +222,13 @@ const en = {
         "index": "02",
         "slug": "skillarena",
         "title": "SkillArena",
-        "category": "Competitive platform",
+        "category": "Competitive platform — concept",
         "study": {
-          "summary": "A platform where people battle their skills and the community votes on the better submission.",
+          "summary": "A concept for a platform where people battle their skills and the community votes on the better submission.",
           "facts": [
             {
               "label": "Type",
-              "value": "Web platform"
+              "value": "Concept"
             },
             {
               "label": "Stack",
@@ -236,7 +236,7 @@ const en = {
             },
             {
               "label": "Status",
-              "value": "In development"
+              "value": "Concept — code not public"
             }
           ],
           "sections": [
@@ -245,22 +245,22 @@ const en = {
               "body": "SkillArena is a place to challenge someone at design, code or math. Two people submit their work, and the community votes on the better one."
             },
             {
-              "title": "What I built",
-              "body": "JWT login, profiles with wins and losses, battles with two submissions (text or files), voting with duplicate checks, a leaderboard, and comments with replies and likes. Socket.io keeps votes and comments live. The API uses Express, MongoDB and Mongoose, with helmet, CORS and rate limits."
+              "title": "The plan",
+              "body": "The plan covers JWT login, profiles with wins and losses, battles with two submissions (text or files), voting with duplicate checks, a leaderboard, and comments with replies and likes. Socket.io would keep votes and comments live. The API uses Express, MongoDB and Mongoose, with helmet, CORS and rate limits."
             },
             {
-              "title": "How it runs",
+              "title": "How it will run",
               "body": "A Docker Compose file starts MongoDB, a Node backend on port 5000 and a React front end on port 3000. The front end uses React Query, React Router and Tailwind CSS."
             }
           ],
           "highlights": [
+            "Concept mockup",
             "Live voting with Socket.io",
             "JWT auth and profiles",
-            "Leaderboard and comments",
             "Docker Compose setup"
           ]
         },
-        "description": "A competitive skill platform: two submissions, community voting, live results, a leaderboard and comments. React, Node.js, MongoDB and Socket.io.",
+        "description": "A concept for a competitive skill platform: two submissions, community voting, live results, a leaderboard and comments. React, Node.js, MongoDB and Socket.io.",
         "stack": [
           "React",
           "Node.js",
@@ -321,7 +321,7 @@ const en = {
           "JavaScript"
         ],
         "image": "/images/work-typetest.jpg",
-        "demo": "",
+        "demo": "/demos/typetest",
         "source": "https://github.com/yelaykisi2012-source/Monkey-type"
       },
       {
@@ -373,7 +373,7 @@ const en = {
           "JavaScript"
         ],
         "image": "/images/work-termez.jpg",
-        "demo": "",
+        "demo": "/demos/termez",
         "source": "https://github.com/yelaykisi2012-source/Not-fount"
       },
       {
@@ -425,7 +425,7 @@ const en = {
           "JavaScript"
         ],
         "image": "/images/work-spaceedu.jpg",
-        "demo": "",
+        "demo": "/demos/spaceedu",
         "source": "https://github.com/yelaykisi2012-source/Galaktika"
       }
     ]
@@ -685,13 +685,13 @@ const uz: typeof en = {
         "index": "02",
         "slug": "skillarena",
         "title": "SkillArena",
-        "category": "Raqobat platformasi",
+        "category": "Raqobat platformasi — konsept",
         "study": {
-          "summary": "Odamlar o'z ko'nikmalarida bellashadigan va jamoa eng yaxshi ishni tanlaydigan platforma.",
+          "summary": "Odamlar o'z ko'nikmalarida bellashadigan va jamoa eng yaxshi ishni tanlaydigan platforma konsepti.",
           "facts": [
             {
               "label": "Turi",
-              "value": "Veb-platforma"
+              "value": "Konsept"
             },
             {
               "label": "Texnologiya",
@@ -699,7 +699,7 @@ const uz: typeof en = {
             },
             {
               "label": "Holat",
-              "value": "Ishlab chiqilmoqda"
+              "value": "Konsept — kod hali ochiq emas"
             }
           ],
           "sections": [
@@ -708,8 +708,8 @@ const uz: typeof en = {
               "body": "SkillArena — dizayn, kod yoki matematikada kimnidir chaqirish joyi. Ikki kishi ishini yuboradi, jamoa yaxshisini tanlaydi."
             },
             {
-              "title": "Nima qurdim",
-              "body": "JWT kirish, g'alaba va mag'lubiyatli profillar, ikki yuborishli bellashuvlar (matn yoki fayl), takroriy ovozni bloklaydigan ovoz berish, reyting jadvali, javob va laykli izohlar. Socket.io ovoz va izohlarni jonli yangilaydi. API Express, MongoDB va Mongoose'da; helmet, CORS va so'rov cheklovlari bor."
+              "title": "Reja",
+              "body": "Reja JWT kirish, g'alaba va mag'lubiyatli profillar, ikki yuborishli bellashuvlar (matn yoki fayl), takroriy ovozni bloklaydigan ovoz berish, reyting jadvali, javob va laykli izohlarni qamrab oladi. Socket.io ovoz va izohlarni jonli yangilaydi. API Express, MongoDB va Mongoose'da; helmet, CORS va so'rov cheklovlari bor."
             },
             {
               "title": "Qanday ishlaydi",
@@ -717,13 +717,13 @@ const uz: typeof en = {
             }
           ],
           "highlights": [
+            "Konsept maket",
             "Socket.io bilan jonli ovoz",
             "JWT kirish va profillar",
-            "Reyting va izohlar",
             "Docker Compose sozlamasi"
           ]
         },
-        "description": "Raqobat platformasi: ikki ish, jamoa ovozi, jonli natijalar, reyting va izohlar. React, Node.js, MongoDB va Socket.io.",
+        "description": "Raqobat platformasi konsepti: ikki ish, jamoa ovozi, jonli natijalar, reyting va izohlar. React, Node.js, MongoDB va Socket.io.",
         "stack": [
           "React",
           "Node.js",
@@ -784,7 +784,7 @@ const uz: typeof en = {
           "JavaScript"
         ],
         "image": "/images/work-typetest.jpg",
-        "demo": "",
+        "demo": "/demos/typetest",
         "source": "https://github.com/yelaykisi2012-source/Monkey-type"
       },
       {
@@ -836,7 +836,7 @@ const uz: typeof en = {
           "JavaScript"
         ],
         "image": "/images/work-termez.jpg",
-        "demo": "",
+        "demo": "/demos/termez",
         "source": "https://github.com/yelaykisi2012-source/Not-fount"
       },
       {
@@ -888,7 +888,7 @@ const uz: typeof en = {
           "JavaScript"
         ],
         "image": "/images/work-spaceedu.jpg",
-        "demo": "",
+        "demo": "/demos/spaceedu",
         "source": "https://github.com/yelaykisi2012-source/Galaktika"
       }
     ]

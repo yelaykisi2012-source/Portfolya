@@ -99,7 +99,7 @@ export const cv = {
         "Used Python and PHP for smaller projects and experiments.",
         "Published the work on GitHub and shipped live demos on Vercel.",
       ],
-      achievements: ["35 public repositories", "Live demos on Vercel", "Five detailed case studies"],
+      achievements: ["35 public repositories", "Live demos on Vercel"],
     },
   ] as CvExperience[],
 
