@@ -717,15 +717,43 @@ footer {
     font-size: 0.95rem; border-top: 1px solid rgba(255,255,255,0.05);
 }
 
+/* Mobil menyu tugmasi (asosiy holat) */
+.menu-toggle { display: none; }
+
 /* Responsive */
 @media (max-width: 900px) {
     .hero { flex-direction: column; text-align: center; padding-top: 50px; }
     .hero-content { max-width: 100%; margin-bottom: 40px; }
     .hero-content p { max-width: 100%; margin: 0 auto 30px; }
-    nav ul { display: none; }
+    header { gap: 8px; }
+    .menu-toggle { display: flex; }
+    header nav ul.nav-links { display: none; position: absolute; top: calc(100% + 8px); left: 16px; right: 16px; flex-direction: column; gap: 0; padding: 8px 0; background: var(--page-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-md); box-shadow: 0 20px 40px rgba(0,0,0,0.18); }
+    header nav ul.nav-links.open { display: flex; }
+    header nav ul.nav-links li { width: 100%; }
+    header nav ul.nav-links li a { display: block; padding: 14px 20px; font-size: 16px; }
+    header nav ul.nav-links li a::after { display: none; }
+
 }
+/* Mobil menyu tugmasi */
+.menu-toggle { flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; padding: 8px; background: none; border: 0; cursor: pointer; }
+.menu-toggle span { display: block; width: 22px; height: 2px; background: var(--text-main); border-radius: 2px; transition: transform .25s, opacity .2s; }
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
 @media (max-width: 600px) {
     .hero-content h1 { font-size: 3rem; }
+    header { padding: 12px 4%; gap: 6px; }
+    .logo { font-size: 17px; gap: 6px; }
+    .logo i { font-size: 18px; }
+    header nav { gap: 6px !important; }
+    .lang-switcher { margin-right: 0 !important; }
+    .lang-btn { padding: 4px 7px !important; font-size: 12px; }
+    .header-actions { gap: 6px !important; }
+    .auth-btn { padding: 7px 10px !important; }
+    .auth-btn span { display: none; }
+    .btn-download-app { display: none !important; }
+    .menu-toggle { width: 36px; height: 36px; }
 }
 
 /* =========================================
