@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="/demos/burger-kingg/">
+    <title>Burger Kingg - Eng Mazali Burgerlar</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-crown" style="color: #ffb142;"></i> Burger<span>Kingg</span>
+        </div>
+        <nav style="display: flex; align-items: center; gap: 20px;">
+            <ul class="nav-links">
+                <li><a href="#menu" data-i18n="nav_menu">Menyu</a></li>
+                <li><a href="#contact" data-i18n="nav_contact">Aloqa</a></li>
+            </ul>
+            <div class="lang-switcher" style="margin-right: 15px; background: rgba(255,255,255,0.1); border-radius: 20px; padding: 2px;">
+                <button class="lang-btn active" data-lang="uz" onclick="switchLanguage('uz')" style="background: transparent; border: none; color: white; padding: 5px 10px; border-radius: 15px; cursor: pointer; font-weight: bold; transition: 0.3s;">UZ</button>
+                <button class="lang-btn" data-lang="ru" onclick="switchLanguage('ru')" style="background: transparent; border: none; color: white; padding: 5px 10px; border-radius: 15px; cursor: pointer; font-weight: bold; transition: 0.3s;">RU</button>
+            </div>
+            <style>.lang-btn.active { background: var(--primary) !important; }</style>
+        </nav>
+        <div class="header-actions" style="display: flex; align-items: center; gap: 12px;">
+            <!-- Download App Button -->
+            <a href="#" class="btn-download-app" style="text-decoration: none; display: flex; align-items: center; gap: 6px; background: var(--primary); color: #fff; padding: 7px 14px; border-radius: 20px; font-weight: 600; font-size: 0.9rem; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 10px rgba(255,87,34,0.2);" onmouseover="this.style.transform='translateY(-2px)';" onmouseout="this.style.transform='translateY(0)';">
+                <i class="fa-brands fa-google-play"></i> <span data-i18n="app_download">Bizning ilova</span>
+            </a>
+            
+            <!-- Dark Mode Toggle -->
+            <button id="theme-toggle" class="theme-toggle" aria-label="Tungi rejim">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            
+            <!-- Auth Profile Button -->
+            <button id="auth-btn" class="auth-btn" aria-label="Profilga kirish" style="display: flex; align-items: center; gap: 8px; background: transparent; border: 1px solid var(--border); color: var(--text-main); padding: 7px 14px; border-radius: 20px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: 0.3s;" onmouseover="this.style.background='var(--primary)'; this.style.color='#fff'; this.style.borderColor='var(--primary)';" onmouseout="this.style.background='transparent'; this.style.color='var(--text-main)'; this.style.borderColor='var(--border)';">
+                <i class="fa-regular fa-user"></i> <span id="auth-btn-text">Kirish</span>
+            </button>
+            <div class="cart-icon" id="cart-icon">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 data-i18n="hero_title">Haqiqiy Olovda Pishirilgan <br><span>Ta'mni His Eting!</span></h1>
+            <p data-i18n="hero_desc">Eng sara go'sht, yangi sabzavotlar va maxsus souslar bilan tayyorlangan burgerlar. Hoziroq buyurtma bering va mazzani his qiling.</p>
+            <button class="btn-primary" onclick="scrollToMenu()" data-i18n="hero_btn">Menyuni ko'rish</button>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mazali Burger">
+        </div>
+    </section>
+
+    <!-- Burger Constructor Section -->
+    <section id="constructor" class="constructor-section" style="padding: 4rem 2rem; background: var(--bg-card);">
+        <div class="section-title">
+            <h2 data-i18n="const_title">O'zing Yasa <span>(Konstruktor)</span></h2>
+            <p data-i18n="const_desc">Tasavvuringizdagi eng zo'r burgerni yarating!</p>
+        </div>
+        
+        <div class="constructor-container" style="display: flex; gap: 2rem; max-width: 1000px; margin: 0 auto; flex-wrap: wrap; align-items: center; justify-content: center;">
+            
+            <!-- Visual Burger Area -->
+            <div class="burger-visual-area" style="flex: 1; min-width: 300px; min-height: 350px; padding: 20px; background: rgba(255,87,34,0.05); border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; border: 1px dashed var(--primary);">
+                
+                <div id="const-top-bun" style="width: 140px; height: 50px; background: #E6A15C; border-top-left-radius: 70px; border-top-right-radius: 70px; border-bottom-left-radius: 10px; border-bottom-right-radius: 10px; z-index: 100; position: relative; margin-bottom: -5px; box-shadow: inset -5px -5px 15px rgba(0,0,0,0.1);">
+                    <!-- Sesame seeds -->
+                    <div style="width:4px; height:6px; background:#fff; border-radius:50%; position:absolute; top:15px; left:30px; transform:rotate(45deg);"></div>
+                    <div style="width:4px; height:6px; background:#fff; border-radius:50%; position:absolute; top:10px; left:60px; transform:rotate(20deg);"></div>
+                    <div style="width:4px; height:6px; background:#fff; border-radius:50%; position:absolute; top:18px; left:90px; transform:rotate(-30deg);"></div>
+                </div>
+                
+                <div id="const-layers" style="display: flex; flex-direction: column; align-items: center; width: 100%; transition: 0.3s; z-index: 50;">
+                    <!-- Layers injected here -->
+                </div>
+                
+                <div id="const-bottom-bun" style="width: 140px; height: 35px; background: #E6A15C; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; border-top-left-radius: 5px; border-top-right-radius: 5px; z-index: 10; margin-top: -5px; box-shadow: inset -5px -5px 10px rgba(0,0,0,0.1);"></div>
+            </div>
+
+            <!-- Controls Area -->
+            <div class="constructor-controls" style="flex: 1; min-width: 300px;">
+                <h3 style="margin-bottom: 1rem; color: var(--text-primary);">Masalliqlar (Non: 10,000 UZS)</h3>
+                <style>
+                    .btn-const { background: var(--primary); color: white; border: none; width: 30px; height: 30px; border-radius: 50%; font-weight: bold; cursor: pointer; display:flex; align-items:center; justify-content:center; }
+                    .btn-const:hover { background: #e64a19; }
+                    .ingredient-item { display: flex; justify-content: space-between; align-items: center; background: var(--bg-body); padding: 10px 15px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 10px; }
+                </style>
+                <div class="ingredients-list">
+                    <div class="ingredient-item">
+                        <span style="font-weight: 600; color: var(--text-primary);">🥩 Mol Go'shti (+15,000)</span>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <button class="btn-const" onclick="removeConstLayer('beef')">-</button>
+                            <span id="qty-beef" style="font-weight: 800; width: 20px; text-align: center; color: var(--text-primary);">0</span>
+                            <button class="btn-const" onclick="addConstLayer('beef')">+</button>
+                        </div>
+                    </div>
+                    <div class="ingredient-item">
+                        <span style="font-weight: 600; color: var(--text-primary);">🧀 Pishloq (+4,000)</span>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <button class="btn-const" onclick="removeConstLayer('cheese')">-</button>
+                            <span id="qty-cheese" style="font-weight: 800; width: 20px; text-align: center; color: var(--text-primary);">0</span>
+                            <button class="btn-const" onclick="addConstLayer('cheese')">+</button>
+                        </div>
+                    </div>
+                    <div class="ingredient-item">
+                        <span style="font-weight: 600; color: var(--text-primary);">🍅 Pomidor (+2,000)</span>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <button class="btn-const" onclick="removeConstLayer('tomato')">-</button>
+                            <span id="qty-tomato" style="font-weight: 800; width: 20px; text-align: center; color: var(--text-primary);">0</span>
+                            <button class="btn-const" onclick="addConstLayer('tomato')">+</button>
+                        </div>
+                    </div>
+                    <div class="ingredient-item">
+                        <span style="font-weight: 600; color: var(--text-primary);">🥬 Salat bargi (+2,000)</span>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <button class="btn-const" onclick="removeConstLayer('lettuce')">-</button>
+                            <span id="qty-lettuce" style="font-weight: 800; width: 20px; text-align: center; color: var(--text-primary);">0</span>
+                            <button class="btn-const" onclick="addConstLayer('lettuce')">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="const-footer" style="margin-top: 20px; border-top: 2px dashed var(--border); padding-top: 20px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 800; margin-bottom: 15px;">
+                        <span style="color: var(--text-primary);">Jami:</span>
+                        <span id="const-total-price" style="color: var(--primary);">10,000 UZS</span>
+                    </div>
+                    <button class="btn-primary" style="width: 100%;" onclick="addConstToCart()">
+                        <i class="fa-solid fa-cart-plus"></i> O'zim yasagan burgerni olish
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="section-title">
+            <h2 data-i18n="menu_title">Bizning <span>Menyu</span></h2>
+            <p data-i18n="menu_desc">Eng ko'p sotiladigan va sevimli taomlarimiz</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="menu-filters">
+            <button class="filter-btn active" data-filter="all" data-i18n="filter_all">Barchasi</button>
+            <button class="filter-btn" data-filter="beef" data-i18n="filter_beef">Mol Go'shtli</button>
+            <button class="filter-btn" data-filter="chicken" data-i18n="filter_chicken">Tovuqli</button>
+            <button class="filter-btn" data-filter="snacks" data-i18n="filter_snacks">Garnirlar</button>
+            <button class="filter-btn" data-filter="drinks" data-i18n="filter_drinks">Ichimliklar</button>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-card" data-category="beef">
+                <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Qirol Burger">
+                <h3>Qirol Burger</h3>
+                <p>2 qavat mol go'shti, pishloq, bodring va pomidor.</p>
+                <div class="card-footer">
+                    <span class="price">35,000 UZS</span>
+                    <button class="add-to-cart-btn" data-name="Qirol Burger" data-price="35000" data-customizable="true" data-type="burger">Qo'shish</button>
+                </div>
+            </div>
+            <div class="menu-card" data-category="beef">
+                <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cheese Burger">
+                <h3>Cheese Burger</h3>
+                <p>Ko'p miqdorda erigan pishloq va maxsus sous.</p>
+                <div class="card-footer">
+                    <span class="price">30,000 UZS</span>
+                    <button class="add-to-cart-btn" data-name="Cheese Burger" data-price="30000" data-customizable="true" data-type="burger">Qo'shish</button>
+                </div>
+            </div>
+            <div class="menu-card" data-category="chicken">
+                <img src="https://images.unsplash.com/photo-1594212683935-4602f30737f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Achchiq Tovuqli Burger">
+                <h3>Achchiq Tovuqli Burger</h3>
+                <p>Qarsillagan tovuq filesi, halapenyo va achchiq sous.</p>
+                <div class="card-footer">
+                    <span class="price">28,000 UZS</span>
+                    <button class="add-to-cart-btn" data-name="Achchiq Tovuqli Burger" data-price="28000" data-customizable="true" data-type="burger">Qo'shish</button>
+                </div>
+            </div>
+            <div class="menu-card" data-category="beef">
+                <img src="https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Megabayt Burger">
+                <h3>Megabayt Burger</h3>
+                <p>Ochqolganlar uchun! 3 qavat go'sht va bekondan iborat.</p>
+                <div class="card-footer">
+                    <span class="price">45,000 UZS</span>
+                    <button class="add-to-cart-btn" data-name="Megabayt Burger" data-price="45000" data-customizable="true" data-type="burger">Qo'shish</button>
+                </div>
+            </div>
+            <div class="menu-card" data-category="snacks">
+                <img src="https://images.unsplash.com/photo-1576107232684-1279f390859f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Fri">
+                <h3>Kartoshka Fri</h3>
+                <p>Oltin rangli, qarsillagan kartoshka tayoqchalari.</p>
+                <div class="card-footer">
+                    <span class="price">15,000 UZS</span>
+                    <button class="add-to-cart-btn" data-name="Kartoshka Fri" data-price="15000" data-customizable="false" data-type="other">Qo'shish</button>
+                </div>
+            </div>
+            <div class="menu-card" data-category="drinks">
+                <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cola">
+                <h3>Muzdek Cola (0.5L)</h3>
+                <p>Burger bilan eng zo'r mos tushadigan chanqoqbosti.</p>
+                <div class="card-footer">
+                    <span class="price">8,000 UZS</span>
+                    <button class="add-to-cart-btn" data-name="Muzdek Cola" data-price="8000" data-customizable="false" data-type="other">Qo'shish</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Slider -->
+    <section class="reviews-section">
+        <div class="section-title">
+            <h2>Mijozlar <span>Izohlari</span></h2>
+            <p>Bizi tanlaganlarning fikrlari</p>
+        </div>
+        <div class="reviews-slider">
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"Eng zo'r burgerlar! Olovda pishgani haqiqatan ham bilinadi. Tez-tez buyurtma berib turaman."</p>
+                <h4>- Aziza T.</h4>
+            </div>
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"Yetkazib berish juda tez. Issiqligida olib kelishdi, yigitlarga katta rahmat!"</p>
+                <h4>- Sardor B.</h4>
+            </div>
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐</div>
+                <p>"Megabayt burger chindan ham katta ekan. Zo'r to'ydim, tavsiya qilaman!"</p>
+                <h4>- Otabek M.</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (Compact) -->
+    <section id="about" class="about-strip">
+        <div class="about-strip-inner">
+            <div class="about-strip-item">
+                <i class="fa-solid fa-fire-flame-curved"></i>
+                <h3>Olovda pishirilgan</h3>
+                <p>Haqiqiy olov ustida tayyorlangan ta'm</p>
+            </div>
+            <div class="about-strip-item">
+                <i class="fa-solid fa-truck-fast"></i>
+                <h3>30 daqiqada yetkazamiz</h3>
+                <p>Shahar bo'ylab tez yetkazib berish</p>
+            </div>
+            <div class="about-strip-item">
+                <i class="fa-solid fa-leaf"></i>
+                <h3>Yangi mahsulotlar</h3>
+                <p>Har kuni bozordan toza ingredientlar</p>
+            </div>
+            <div class="about-strip-item">
+                <i class="fa-solid fa-heart"></i>
+                <h3>Sevgi bilan tayyorlangan</h3>
+                <p>Har bir burger — san'at asari</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customize Modal -->
+    <div class="customize-modal" id="customize-modal">
+        <div class="customize-content">
+            <span class="close-modal" id="close-customize">&times;</span>
+            <h2 id="customize-title" style="margin-bottom: 5px;">Burger</h2>
+            <p style="color: #888; margin-bottom: 20px;">Ta'bga qarab o'zgartiring:</p>
+            <div class="customize-options">
+                <label><input type="checkbox" id="extra-cheese" value="5000"> Qo'shimcha pishloq (+5,000 UZS)</label>
+                <label><input type="checkbox" id="extra-meat" value="12000"> Ikkinchi kotlet (+12,000 UZS)</label>
+                <label><input type="checkbox" id="no-onion" value="0"> Piyozsiz (0 UZS)</label>
+            </div>
+            <div class="cart-total" style="text-align: left; margin-bottom: 20px; font-size: 1.2rem;">
+                Umumiy: <span id="customize-price">0</span> UZS
+            </div>
+            <button class="btn-primary" id="confirm-add-to-cart" style="width: 100%;">Savatga qo'shish</button>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-content">
+            <span class="close-modal" id="close-cart">&times;</span>
+            <h2>Sizning Savatchangiz</h2>
+            
+            <!-- Loyalty Progress Box -->
+            <div class="loyalty-box" id="loyalty-box">
+                <div class="loyalty-header">
+                    <h4>👑 Burger Kingg Club</h4>
+                    <span class="loyalty-status"><span id="loyalty-count">0</span> / 5</span>
+                </div>
+                <p>5 ta burger oling, 1 ta bepul oling!</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="loyalty-fill" style="width: 0%;"></div>
+                </div>
+                <div id="loyalty-reward" class="loyalty-reward" style="display: none;">
+                    🎉 Tabriklaymiz! Sizda 1 ta bepul burger bor!
+                </div>
+            </div>
+
+            <ul id="cart-items" class="cart-items-list"></ul>
+            <div class="cart-total">
+                Jami: <span id="total-price">0</span> UZS
+            </div>
+            <button class="btn-checkout" id="btn-checkout">Buyurtma berish <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 2rem 1rem; background: var(--bg-card); border-top: 1px solid var(--border); margin-top: 2rem;">
+        <div style="margin-bottom: 1rem;">
+            <p style="font-weight: 600; font-size: 1.1rem; color: var(--text-primary); margin-bottom: 5px;">📞 Biz bilan aloqa</p>
+            <p style="color: var(--text-muted);">Aloqa markazi: <a href="tel:+998990438118" style="color: var(--primary); text-decoration: none; font-weight: 800;">+998 99 043 81 18</a></p>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;">Manzil: Toshkent shahar, Chilonzor tumani</p>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.85rem;">&copy; 2026 Burger Kingg. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div class="auth-modal" id="auth-modal">
+        <div class="auth-content">
+            <span class="close-modal" id="close-auth">&times;</span>
+            
+            <!-- Step 1: Phone -->
+            <div id="auth-step-phone" class="auth-step active-step">
+                <h2>Tizimga kirish</h2>
+                <p>Buyurtma berish uchun raqamingizni kiriting</p>
+                <div class="form-group">
+                    <label>Telefon raqam</label>
+                    <div class="phone-input-wrapper">
+                        <span class="country-code">+998</span>
+                        <input type="tel" id="auth-phone" placeholder="90 123 45 67" maxlength="12">
+                    </div>
+                </div>
+                <button class="btn-primary" id="btn-send-sms" style="width: 100%;">SMS Kodni yuborish</button>
+            </div>
+
+            <!-- Step 2: Telegram Verification -->
+            <div id="auth-step-sms" class="auth-step" style="display: none;">
+                <h2>Telegram orqali tasdiqlash</h2>
+                <p>Maxsus xavfsizlik kodini Telegram botimizga yuboring:</p>
+                <div class="form-group">
+                    <input type="text" id="telegram-generated-code" readonly style="text-align: center; font-size: 2rem; letter-spacing: 8px; background: rgba(255,87,34,0.1); border: 2px dashed var(--primary); color: var(--primary); font-weight: 800; cursor: pointer;" title="Nusxa olish uchun bosing">
+                </div>
+                <a href="https://t.me/BurgerKingg_bot" target="_blank" class="btn-primary" id="btn-open-telegram" style="width: 100%; display: flex; justify-content: center; align-items: center; gap: 8px; text-decoration: none;">
+                    <i class="fa-brands fa-telegram" style="font-size: 1.2rem;"></i> Telegramga o'tish
+                </a>
+                <p id="telegram-status-msg" style="margin-top: 15px; font-size: 0.9rem; font-weight: 600; color: #71717a;"><i class="fa-solid fa-spinner fa-spin"></i> Telegramdan javob kutilmoqda...</p>
+                <button class="btn-outline" id="btn-back-to-phone" style="width: 100%; margin-top: 10px; background: none; border: none; color: var(--text-muted); cursor: pointer;">Ortga qaytish</button>
+            </div>
+
+            <!-- Step 3: Name (First time only) -->
+            <div id="auth-step-name" class="auth-step" style="display: none;">
+                <h2>Tanishaylik!</h2>
+                <p>Ismingizni kiriting, shunda sizni doim taniymiz</p>
+                <div class="form-group">
+                    <label>Ismingiz</label>
+                    <input type="text" id="auth-name" placeholder="Masalan: Sardor">
+                </div>
+                <button class="btn-primary" id="btn-save-profile" style="width: 100%;">Saqlash va Kirish</button>
+            </div>
+            
+            <!-- Step 4: Profile Info (Logged in) -->
+            <div id="auth-step-profile" class="auth-step" style="display: none;">
+                <h2>Mening Profilim</h2>
+                <div class="profile-info-box" style="background: rgba(255, 87, 34, 0.1); padding: 20px; border-radius: 15px; text-align: left; margin-bottom: 20px;">
+                    <p style="margin-bottom: 5px;"><strong>Ism:</strong> <span id="profile-display-name"></span></p>
+                    <p><strong>Raqam:</strong> <span id="profile-display-phone"></span></p>
+                </div>
+                <button class="btn-outline" id="btn-logout" style="width: 100%; border: 2px solid #ff4757; color: #ff4757; padding: 12px; border-radius: 25px; font-weight: 600; cursor: pointer; transition: 0.3s; background: transparent;">Tizimdan chiqish (Logout)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Voice AI Button -->
+    <button id="ai-voice-btn" class="ai-voice-btn" title="Ovozli buyurtma" onclick="startVoiceOrder()">
+        <i class="fa-solid fa-microphone"></i>
+    </button>
+    <style>
+        .ai-voice-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FF5722, #FF9800);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 25px rgba(255,87,34,0.4);
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+        .ai-voice-btn:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255,87,34,0.6);
+        }
+        .ai-voice-btn.listening {
+            animation: pulse-mic 1.5s infinite;
+            background: #f44336;
+        }
+        @keyframes pulse-mic {
+            0% { box-shadow: 0 0 0 0 rgba(244, 67, 54, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(244, 67, 54, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(244, 67, 54, 0); }
+        }
+    </style>
+
+    <script src="lang.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js', { scope: '/demos/burger-kingg/' })
+            .then(() => console.log("PWA Service Worker ornatildi"))
+            .catch((err) => console.log("Service Worker xatosi:", err));
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "name": "Burger Kingg - Fasfut Dokoni",
+  "short_name": "BurgerKingg",
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0a",
+  "theme_color": "#FF5722",
+  "description": "Eng mazali burgerlar yetkazib berish xizmati — iOS, Android va Windows uchun!",
+  "categories": ["food", "shopping"],
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "form_factor": "wide",
+      "label": "Burger Kingg asosiy sahifa"
+    }
+  ]
+}

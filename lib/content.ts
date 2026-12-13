@@ -182,7 +182,11 @@ const en = {
             },
             {
               "label": "Status",
-              "value": "Source on GitHub"
+              "value": "Live demo + source"
+            },
+            {
+              "label": "Demo",
+              "value": "Interface only — the Telegram bot needs its server"
             }
           ],
           "sections": [
@@ -216,7 +220,7 @@ const en = {
           "Telegram Bot API"
         ],
         "image": "/images/work-burger-king.jpg",
-        "demo": "",
+        "demo": "/demos/burger-kingg",
         "source": "https://github.com/yelaykisi2012-source/Burger_King"
       },
       {
@@ -646,7 +650,11 @@ const uz: typeof en = {
             },
             {
               "label": "Holat",
-              "value": "Kod GitHub'da"
+              "value": "Jonli demo + kod"
+            },
+            {
+              "label": "Demo",
+              "value": "Faqat interfeys — Telegram bot o'z serverini talab qiladi"
             }
           ],
           "sections": [
@@ -680,7 +688,7 @@ const uz: typeof en = {
           "Telegram Bot API"
         ],
         "image": "/images/work-burger-king.jpg",
-        "demo": "",
+        "demo": "/demos/burger-kingg",
         "source": "https://github.com/yelaykisi2012-source/Burger_King"
       },
       {
