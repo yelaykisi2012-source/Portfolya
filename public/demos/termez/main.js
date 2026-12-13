@@ -122,3 +122,18 @@ document.querySelectorAll('nav a[href^="#"]').forEach((link) => {
     window.scrollTo({ top: target.offsetTop - 70, behavior: 'smooth' });
   });
 });
+// 6) Mobil menyu
+const siteNav = document.querySelector('nav');
+const navToggle = document.querySelector('.nav-toggle');
+if (siteNav && navToggle) {
+  navToggle.addEventListener('click', () => {
+    const open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(open));
+  });
+  siteNav.querySelectorAll('.nav-links a').forEach((link) => {
+    link.addEventListener('click', () => {
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+}

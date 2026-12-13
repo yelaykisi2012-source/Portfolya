@@ -76,13 +76,16 @@ function ProjectFrame({
   project,
   ratio,
   liveLabel,
+  conceptLabel,
   openLabel,
 }: {
   project: Project;
   ratio: string;
   liveLabel: string;
+  conceptLabel: string;
   openLabel: string;
 }) {
+  const isConcept = /concept|konsept/i.test(project.category);
   const href = project.demo || project.source;
   const external = href.startsWith("http");
   const frameRef = useRef<HTMLAnchorElement>(null);
@@ -137,6 +140,11 @@ function ProjectFrame({
           <span className="rounded-full border border-white/15 bg-ink/60 px-2.5 py-1 font-mono text-[9px] tracking-[0.14em] text-bone backdrop-blur">
             {project.index}
           </span>
+          {isConcept ? (
+            <span className="rounded-full border border-white/20 bg-ink/70 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-bone backdrop-blur">
+              {conceptLabel}
+            </span>
+          ) : null}
           {project.demo ? (
             <span className="inline-flex items-center gap-1.5 rounded-full border border-lime/25 bg-lime/[0.12] px-2.5 py-1 font-mono text-[8.5px] uppercase tracking-[0.14em] text-lime backdrop-blur">
               <span className="h-1 w-1 rounded-full bg-lime" />
@@ -208,6 +216,7 @@ export function Projects() {
                 project={featured}
                 ratio="aspect-[16/10] sm:aspect-[16/8]"
                 liveLabel={w.live}
+                conceptLabel={w.concept}
                 openLabel={w.buttons.open}
               />
             </Tilt>
@@ -248,6 +257,7 @@ export function Projects() {
                     project={project}
                     ratio="aspect-[16/11]"
                     liveLabel={w.live}
+                    conceptLabel={w.concept}
                     openLabel={w.buttons.open}
                   />
                 </Tilt>

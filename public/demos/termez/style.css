@@ -649,3 +649,16 @@ footer p { color: rgba(255, 255, 255, 0.4); font-size: 13px; }
   border-radius: 12px;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
 }
+/* ===== MOBIL MENYU ===== */
+.nav-toggle { display: none; }
+@media (max-width: 768px) {
+  .nav-toggle { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; padding: 8px; background: none; border: 0; cursor: pointer; }
+  .nav-toggle span { display: block; width: 22px; height: 2px; background: #fff; border-radius: 2px; transition: transform .25s, opacity .2s; }
+  nav.open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  nav.open .nav-toggle span:nth-child(2) { opacity: 0; }
+  nav.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  nav.open .nav-links { display: flex; position: absolute; top: 62px; left: 16px; right: 16px; flex-direction: column; gap: 0; padding: 8px 0; background: rgba(20, 12, 4, .97); border: 1px solid rgba(201, 168, 76, .3); border-radius: 14px; box-shadow: 0 20px 40px rgba(0, 0, 0, .5); }
+  nav.open .nav-links li { width: 100%; }
+  nav.open .nav-links a { display: block; padding: 12px 18px; font-size: 14px; }
+  nav.open .nav-links a.nav-3d { margin: 6px 12px; text-align: center; }
+}

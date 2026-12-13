@@ -105,6 +105,11 @@ export function CaseStudy({ slug }: { slug: string }) {
               className="object-cover"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/40 to-transparent" />
+            {/concept|konsept/i.test(project.category) ? (
+              <span className="absolute left-4 top-4 z-10 rounded-full border border-white/25 bg-ink/75 px-3 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-bone backdrop-blur">
+                {labels.concept}
+              </span>
+            ) : null}
           </div>
         </motion.div>
 
